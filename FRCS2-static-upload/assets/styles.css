@@ -1,0 +1,15 @@
+
+:root{ --bg:#0b1220; --card:#111a2e; --muted:#8aa0c6; --text:#e7eefc; --brand:#4f76ff; --border:#1a2a49; }
+*{ box-sizing:border-box } html,body{ height:100% } body{ margin:0; background:var(--bg); color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial }
+a{ color: var(--brand); text-decoration: none }
+.container{ max-width: 980px; margin: 0 auto; padding: 24px }
+.nav{ display:flex; gap:16px; align-items:center }
+.card{ background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; margin: 8px 0 }
+.row{ display:flex; gap:8px; align-items:center }
+.grid{ display:grid; gap:8px }
+.btn{ background:var(--brand); color:white; border:0; padding:8px 12px; border-radius:8px; cursor:pointer }
+.btn-secondary{ background:transparent; color:var(--text); border:1px solid var(--border); padding:8px 12px; border-radius:8px; cursor:pointer }
+.chip{ background:#0e1a34; border:1px solid var(--border); padding:4px 8px; border-radius:999px; font-size:12px; color:var(--muted) }
+input, select, textarea{ background:#0a1429; border:1px solid var(--border); color:var(--text); padding:8px; border-radius:8px; width:100% }
+h1{ margin:0 0 12px 0 } .text-sm{ font-size:12px } .font-semibold{ font-weight:600 } .mt-2{ margin-top:8px } .mb-4{ margin-bottom:16px }
+.hidden{ display:none }

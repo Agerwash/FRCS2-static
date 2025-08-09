@@ -1,0 +1,136 @@
+[
+  {
+    "id": "pancreatitis-criteria",
+    "question": "Acute pancreatitis: diagnostic criteria and initial management?",
+    "answer": [
+      "Diagnosis requires 2 of 3: typical pain; amylase/lipase \u22653\u00d7 ULN; imaging suggestive of pancreatitis.",
+      "Management: ABCDE, IV fluids, oxygen if needed, analgesia, early enteral nutrition, look for cause (gallstones/alcohol/triglycerides/drugs), antibiotics not routine."
+    ],
+    "tags": [
+      "Emergency",
+      "Pancreas"
+    ],
+    "specialty": "General Surgery"
+  },
+  {
+    "id": "bile-leak-post-chole",
+    "question": "Post\u2011lap chole bile leak: differentials and management?",
+    "answer": [
+      "Differentials: cystic duct stump; duct of Luschka; sectoral duct; CBD injury; GB bed leak.",
+      "Assessment: obs, FBC/LFT/CRP; US/CT for collection; MRCP if stable.",
+      "Mx: resus; antibiotics if septic; drain collections; ERCP + stent for leak; major transection \u2192 early HPB referral for hepaticojejunostomy."
+    ],
+    "tags": [
+      "HPB"
+    ],
+    "specialty": "Upper GI"
+  },
+  {
+    "id": "spigelian-hernia",
+    "question": "Spigelian hernia: anatomy, diagnosis, and repair.",
+    "answer": [
+      "Defect at Spigelian fascia (between semilunar line and rectus), often below arcuate line; interparietal.",
+      "Dx: US/CT; exam subtle.",
+      "Repair: open or laparoscopic mesh; close defect when feasible."
+    ],
+    "tags": [
+      "Hernia"
+    ],
+    "specialty": "General Surgery"
+  },
+  {
+    "id": "anastomotic-leak-AR",
+    "question": "Anterior resection anastomotic leak: recognition, investigations, management.",
+    "answer": [
+      "Clues day 3\u20137: tachycardia, pain, ileus, fever, rising CRP.",
+      "CT A/P with IV + rectal contrast.",
+      "Control sepsis: fluids/antibiotics; source control (IR drain vs EUA/washout/endosponge); consider defunctioning stoma; discuss oncological delay."
+    ],
+    "tags": [
+      "Colorectal",
+      "Leak"
+    ],
+    "specialty": "Colorectal"
+  },
+  {
+    "id": "lynch",
+    "question": "Lynch syndrome: definition, surveillance, and surgery choices for multiple right\u2011sided lesions.",
+    "answer": [
+      "MMR gene mutation causing HNPCC.",
+      "Aspirin and colonoscopic surveillance.",
+      "Ops: right hemicolectomy vs subtotal colectomy; panproctocolectomy if rectal disease/high burden; tailor to age/phenotype."
+    ],
+    "tags": [
+      "Genetics",
+      "Colorectal"
+    ],
+    "specialty": "Colorectal"
+  },
+  {
+    "id": "achalasia",
+    "question": "Achalasia: diagnosis pathway and first\u2011line treatments.",
+    "answer": [
+      "OGD to exclude malignancy; barium swallow (bird\u2011beak); HR manometry (Chicago).",
+      "Tx: Heller myotomy + partial fundoplication or POEM; consider botox/dilatation in selected.",
+      "Suspect pseudoachalasia with rapid onset/weight loss/older age \u2192 CT/EUS."
+    ],
+    "tags": [
+      "Oesophagus"
+    ],
+    "specialty": "Upper GI"
+  },
+  {
+    "id": "du-Perf",
+    "question": "Duodenal ulcer perforation: diagnosis and operative repair steps.",
+    "answer": [
+      "Erect CXR free air; CT if equivocal; amylase may not help.",
+      "Laparoscopic or open; Graham omental patch with viable omentum; leak test.",
+      "Post\u2011op: PPI, H. pylori eradication; manage subphrenic collection if occurs."
+    ],
+    "tags": [
+      "Emergency",
+      "UGI"
+    ],
+    "specialty": "Upper GI"
+  },
+  {
+    "id": "splenectomy",
+    "question": "Splenectomy: indications, vaccination, and OPSI prevention.",
+    "answer": [
+      "Trauma, ITP refractory, hereditary spherocytosis, cyst/tumour.",
+      "Vaccines: PCV, MenACWY, MenB, Hib (timing per guidance); antibiotic policy for risk.",
+      "Complications: bleeding, pancreatic tail injury, thrombocytosis, OPSI."
+    ],
+    "tags": [
+      "Spleen"
+    ],
+    "specialty": "General Surgery"
+  },
+  {
+    "id": "pr-bleed",
+    "question": "Acute PR bleed in elderly: initial approach and management.",
+    "answer": [
+      "Resuscitate, labs, reverse anticoagulation when appropriate.",
+      "CT angiography if brisk; endoscopy if stable; consider SRUS/diverticular/angiodysplasia/tumour.",
+      "Therapy: endoscopic, IR embolization, or surgery if refractory."
+    ],
+    "tags": [
+      "Bleeding"
+    ],
+    "specialty": "General Surgery"
+  },
+  {
+    "id": "para-hernia",
+    "question": "Para\u2011oesophageal hernia with volvulus: management and repair.",
+    "answer": [
+      "Resus, NG decompression; assess ischaemia.",
+      "Definitive: laparoscopic reduction, sac excision, crural repair \u00b1 mesh, fundoplication; anterior gastropexy when needed.",
+      "If gastric necrosis: resection (wedge/partial)."
+    ],
+    "tags": [
+      "Hernia",
+      "UGI"
+    ],
+    "specialty": "Upper GI"
+  }
+]

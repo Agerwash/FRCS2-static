@@ -1,0 +1,224 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FRCS2 Made Easy (Static)</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+      <div class="nav">
+        <a href="#/">FRCS2 Made Easy</a>
+        <a href="#/mock-viva">Mock Viva</a>
+        <a href="#/exam">Timed Exam</a>
+      </div>
+      <div class="chip">Static — no backend</div>
+    </div>
+
+    <div id="page"></div>
+  </div>
+
+  <script>
+    const routes = {
+      '/': renderHome,
+      '/mock-viva': renderMockViva,
+      '/exam': renderExam,
+    };
+
+    async function loadData(){
+      const res = await fetch('./data/questions.json');
+      return await res.json();
+    }
+
+    function navigate(){
+      const hash = location.hash.replace('#','') || '/';
+      const page = document.getElementById('page');
+      page.innerHTML = '';
+      const fn = routes[hash] || renderNotFound;
+      fn(page);
+    }
+
+    function renderHome(root){
+      root.innerHTML = \`
+        <div class="grid" style="gap:12px">
+          <h1 class="mb-4 text-2xl font-semibold">FRCS2 Made Easy — Static Site</h1>
+          <div class="card">
+            <div class="mb-2">Deploy this site with a single drag‑and‑drop. No build, no keys.</div>
+            <ul>
+              <li>🎤 Mock Viva with voice (TTS) + speech recognition notes</li>
+              <li>⏱️ Timed Exam mode with countdown</li>
+              <li>📦 Pre‑seeded FRCS topics</li>
+            </ul>
+          </div>
+          <div class="row" style="gap:8px">
+            <a class="btn" href="#/mock-viva">Start Mock Viva</a>
+            <a class="btn-secondary" href="#/exam">Start Timed Exam</a>
+          </div>
+        </div>
+      \`
+    }
+
+    async function renderMockViva(root){
+      const items = await loadData();
+      let idx = 0;
+      let micOn = false;
+      let interim = '';
+      const notes = {};
+
+      function speak(text){
+        try { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(text)) } catch {}
+      }
+
+      function mount(){
+        const q = items[idx];
+        root.innerHTML = \`
+          <div class="grid" style="gap:10px">
+            <h1 class="mb-4 text-2xl font-semibold">Mock Viva</h1>
+            <div class="card">
+              <div class="row" style="justify-content:space-between; align-items:center">
+                <div class="chip">\${idx+1} / \${items.length}</div>
+                <div class="row" style="gap:8px; flex-wrap:wrap">
+                  <button class="btn-secondary" id="repeatBtn">Repeat</button>
+                  <button class="btn-secondary" id="micBtn">\${micOn?'Stop mic':'Start mic'}</button>
+                  <button class="btn-secondary" id="prevBtn" \${idx===0?'disabled':''}>Prev</button>
+                  <button class="btn" id="nextBtn" \${idx===items.length-1?'disabled':''}>Next</button>
+                </div>
+              </div>
+              <div class="card">
+                <div class="text-sm" style="color:var(--muted)">\${q.specialty||'General'} • \${(q.tags||[]).join(', ')}</div>
+                <div class="font-semibold">\${q.question}</div>
+                <div id="interim" class="chip \${interim?'':'hidden'}">Listening… \${interim}</div>
+                <div class="mt-2 text-sm" style="color:var(--muted)">Model answer:</div>
+                <ul class="ml-5 text-sm" style="padding-left:16px">\${(q.answer||[]).map(a=>'<li>'+a+'</li>').join('')}</ul>
+                <div class="mt-2">
+                  <label class="text-sm" style="color:var(--muted)">Your viva notes</label>
+                  <textarea rows="4" id="noteArea">\${notes[q.id]||''}</textarea>
+                </div>
+              </div>
+            </div>
+        \`;
+        document.getElementById('repeatBtn').onclick = () => speak(items[idx]?.question||'');
+        document.getElementById('micBtn').onclick = () => toggleMic();
+        document.getElementById('prevBtn').onclick = () => { idx = Math.max(0, idx-1); mount(); speak(items[idx].question) };
+        document.getElementById('nextBtn').onclick = () => { idx = Math.min(items.length-1, idx+1); mount(); speak(items[idx].question) };
+        document.getElementById('noteArea').oninput = (e)=> { notes[items[idx].id] = e.target.value }
+        speak(items[idx].question);
+      }
+
+      let rec = null;
+      function toggleMic(){
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { alert('Speech recognition not supported in this browser'); return; }
+        if (!micOn){
+          rec = new SR(); rec.lang='en-GB'; rec.continuous=true; rec.interimResults=true;
+          rec.onresult = (ev)=>{
+            let f='', it=''; for (let i=ev.resultIndex;i<ev.results.length;i++){ const r=ev.results[i]; const t=r[0]?.transcript||''; if (r.isFinal) f+=t+' '; else it+=t+' ' }
+            if (f){ const id=items[idx].id; notes[id] = ((notes[id]||'') + (notes[id]?' ':'') + f).trim(); interim=''; }
+            else interim = it;
+            const div = document.getElementById('interim'); if (div){ div.textContent = 'Listening… ' + (interim||''); div.className = 'chip ' + (interim?'':'hidden') }
+          };
+          rec.onend = ()=> { if (micOn) try{ rec.start() }catch(e){} }
+          try { rec.start(); micOn=true; } catch(e){}
+        } else {
+          try { rec && rec.stop(); } catch(e){}; micOn=false;
+        }
+        mount();
+      }
+
+      mount();
+    }
+
+    async function renderExam(root){
+      const items = await loadData();
+      let count = Math.min(6, items.length);
+      let duration = 30; // minutes
+      let selected = [];
+      let state = 'setup';
+      let endAt = 0;
+      let timerId = null;
+
+      function render(){
+        if (state === 'setup'){
+          root.innerHTML = \`
+            <div class="grid" style="gap:10px">
+              <h1 class="mb-4 text-2xl font-semibold">Timed Exam</h1>
+              <div class="card grid" style="gap:10px">
+                <div class="row" style="gap:10px">
+                  <div style="min-width:220px"><label>Question count</label><input id="qCount" type="number" value="\${count}"></div>
+                  <div style="min-width:220px"><label>Duration (minutes)</label><input id="qDur" type="number" value="\${duration}"></div>
+                </div>
+                <button class="btn" id="startBtn">Start</button>
+              </div>
+            </div>
+          \`;
+          document.getElementById('startBtn').onclick = ()=>{
+            const qC = parseInt(document.getElementById('qCount').value||'6'); count = Math.min(Math.max(1,qC), items.length);
+            const qD = parseInt(document.getElementById('qDur').value||'30'); duration = Math.max(1,qD);
+            selected = [...items].sort(()=> Math.random()-0.5).slice(0, count);
+            endAt = Date.now() + duration*60*1000;
+            state = 'run'; render();
+          };
+          return;
+        }
+
+        if (state === 'run'){
+          const left = Math.max(0, Math.floor((endAt - Date.now())/1000));
+          const mm = String(Math.floor(left/60)).padStart(2,'0');
+          const ss = String(left%60).padStart(2,'0');
+          root.innerHTML = \`
+            <div class="grid" style="gap:10px">
+              <h1 class="mb-4 text-2xl font-semibold">Timed Exam</h1>
+              <div class="card">
+                <div class="row" style="justify-content:space-between; align-items:center">
+                  <div class="chip">Time left: \${mm}:\${ss}</div>
+                  <button class="btn-secondary" id="finishBtn">Finish now</button>
+                </div>
+                <ol style="line-height:1.6">
+                  \${selected.map(q => \`
+                    <li style="margin:10px 0">
+                      <div class="font-semibold">\${q.question}</div>
+                      <details style="margin-top:6px"><summary>Model answer</summary>
+                        <ul class="ml-5 text-sm" style="padding-left:16px">\${(q.answer||[]).map(a=>'<li>'+a+'</li>').join('')}</ul>
+                      </details>
+                    </li>\`).join('')}
+                </ol>
+              </div>
+            </div>
+          \`;
+          document.getElementById('finishBtn').onclick = ()=> { state='review'; render() }
+          clearTimeout(timerId); if (left===0){ state='review'; render(); return }
+          timerId = setTimeout(render, 500);
+          return;
+        }
+
+        // review
+        root.innerHTML = \`
+          <div class="grid" style="gap:10px">
+            <h1 class="mb-4 text-2xl font-semibold">Review</h1>
+            <div class="card">
+              <ol style="line-height:1.6">
+                \${selected.map(q => \`
+                  <li style="margin:10px 0">
+                    <div class="font-semibold">\${q.question}</div>
+                    <ul class="ml-5 text-sm" style="padding-left:16px">\${(q.answer||[]).map(a=>'<li>'+a+'</li>').join('')}</ul>
+                  </li>\`).join('')}
+              </ol>
+            </div>
+          </div>
+        \`;
+      }
+      render();
+    }
+
+    function renderNotFound(root){
+      root.innerHTML = '<div class="card">Page not found</div>';
+    }
+
+    window.addEventListener('hashchange', navigate);
+    navigate();
+  </script>
+</body>
+</html>
